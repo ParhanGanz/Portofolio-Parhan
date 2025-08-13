@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\informasiController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\KemampuanController;
+use App\Http\Controllers\ProjekController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -21,11 +23,19 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-Route::get('/informasi', [DashboardController::class, 'informasi'])->name('informasi');
-Route::get('/kemampuan', [DashboardController::class, 'kemampuan'])->name('kemampuan');
-Route::get('/projek', [DashboardController::class, 'projek'])->name('projek');
+
 
 Route::resource('/informasi', InformasiController::class)->middleware('auth');
 Route::get('/', [HomeController::class, 'index']);
+Route::middleware(['auth'])->group(function () {
+Route::resource('kemampuan', KemampuanController::class);
+});
+Route::resource('projek', ProjekController::class);
 
 require __DIR__.'/auth.php';
+
+
+
+
+
+
